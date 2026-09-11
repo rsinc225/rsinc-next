@@ -1,0 +1,103 @@
+<!-- Viewport de référence : 1440x900 desktop / 390x844 mobile
+     Pour dark mode : décommente <html class="dark"> en haut
+     Prévisualisation : ouvrir le fichier directement dans le navigateur -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>V3 — Hero Centré Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          primary: { DEFAULT: '#1E8F2A', dark: '#15731F', light: '#4ADE80', softer: '#DCFCE7' },
+          secondary: { DEFAULT: '#4F46E5', dark: '#4338CA', softer: '#EEF2FF' },
+          light: { background: '#FFFFFF', surface: '#FAFAFA', surfaceElevated: '#F8FAFC', text: '#0F172A', textSecondary: '#475569', border: '#E2E8F0' },
+          dark:  { background: '#020617', surface: '#0F172A', surfaceElevated: '#1E293B', text: '#F8FAFC', textSecondary: '#94A3B8', border: '#1E293B' },
+        },
+        fontSize: {
+          display: ['clamp(2.5rem, 1.5rem + 5vw, 4.5rem)', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+          h2: ['clamp(2rem, 1.5rem + 2vw, 3rem)', { lineHeight: '1.2', letterSpacing: '-0.015em', fontWeight: '700' }],
+        },
+        boxShadow: {
+          'primary-sm': '0 2px 4px rgba(30, 143, 42, 0.15)',
+          'primary-md': '0 4px 12px rgba(30, 143, 42, 0.20)',
+          'primary-lg': '0 8px 24px rgba(30, 143, 42, 0.25)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { font-family: 'Montserrat', sans-serif; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .anim { opacity: 0; animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  .d1 { animation-delay: 0.2s; }
+  .d2 { animation-delay: 0.4s; }
+  .d3 { animation-delay: 0.6s; }
+  .d4 { animation-delay: 0.8s; }
+  .d5 { animation-delay: 1.0s; }
+  @media (prefers-reduced-motion: reduce) {
+    .anim { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-text dark:text-white antialiased">
+
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/[0.08] rounded-full blur-3xl -z-10 pointer-events-none"></div>
+  <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/[0.06] rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center py-32">
+    <div class="anim d1 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surfaceElevated dark:bg-dark-surfaceElevated border border-light-border dark:border-dark-border shadow-sm text-sm font-medium text-primary mb-8">
+      <span class="relative flex h-2 w-2">
+        <span class="absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+      </span>
+      Agence Digitale & Mobile Money
+    </div>
+
+    <h1 class="anim d2 text-display leading-[1.1] mb-6">
+      Sites livrés en 14 jours.<br />
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-primary-light to-secondary">Mobile Money intégré.</span>
+    </h1>
+
+    <p class="anim d3 text-lg md:text-xl text-light-textSecondary dark:text-dark-textSecondary leading-relaxed font-medium mb-10">
+      Sites web, applications et Mobile Money. Pour commerçants et entrepreneurs en Côte d'Ivoire.
+    </p>
+
+    <div class="anim d4 flex flex-col items-center gap-4">
+      <a href="/contact" class="w-full sm:w-auto min-h-12 py-4 px-10 bg-primary hover:bg-primary-dark text-white rounded-2xl font-bold text-lg transition-all shadow-primary-md hover:shadow-primary-lg flex items-center justify-center gap-2">
+        Demander un devis
+      </a>
+      <a href="/portfolio" class="text-sm font-semibold text-secondary hover:text-secondary-dark transition-colors underline underline-offset-4">
+        Voir nos projets réalisés
+      </a>
+    </div>
+
+    <div class="anim d5 mt-12">
+      <div class="h-px w-32 mx-auto bg-gradient-to-r from-transparent via-primary/20 to-transparent"></div>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl font-bold text-primary">395+</span>
+          <span class="text-light-textSecondary dark:text-dark-textSecondary">téléchargements RSINC+</span>
+        </div>
+        <div class="hidden sm:block w-px h-8 bg-light-border dark:bg-dark-border"></div>
+        <div class="flex items-center gap-2">
+          <span class="text-2xl font-bold text-primary">14j</span>
+          <span class="text-light-textSecondary dark:text-dark-textSecondary">délai de livraison</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
