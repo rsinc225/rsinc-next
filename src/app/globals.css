@@ -2,61 +2,166 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Charte de la refonte vitrine (source : design-mockups/refonte-vitrine-pro/PLAN.md et assets/base.css).
+   Le thème suit le système (next-themes, classe .dark sur <html>) ; le bouton de la barre force l'autre thème.
+   Tout ce qui change avec le thème passe par ces variables : un composant n'a jamais à connaître le thème. */
 :root {
-  --background: #FFFFFF;
-  --foreground: #0F172A;
-  --primary: #1E8F2A;
-  --primary-dark: #15731F;
-  --primary-light: #4ADE80;
-  --primary-softer: #DCFCE7;
-  --secondary: #4F46E5;
-  --secondary-dark: #4338CA;
-  --secondary-softer: #EEF2FF;
-  --success: #16A34A;
-  --warning: #D97706;
-  --error: #DC2626;
-  --info: #2563EB;
-  --brand-facebook: #1877F2;
-  --brand-linkedin: #0A66C2;
-  --brand-whatsapp: #25D366;
+  --bg: #F6F8F5;       /* papier : fond de page */
+  --surface: #fff;     /* cartes, champs, fermeture */
+  --soft: #EEF2EE;     /* survol, fond de photo */
+  --tint: #EAF6EB;     /* fond de message de confirmation */
+  --div: #E3E9E4;     /* filets (lignes) */
+  --bd: #D5DED7;      /* filets de conduite, contours */
+  --field: #7F8D84;   /* contour des champs, soulignements de liens */
+  --t1: #15211A;      /* encre : titres, texte, filets forts */
+  --t2: #5B6B61;      /* encre douce : texte secondaire */
+  --t3: #627068;      /* aide à la saisie, espaces réservés */
+  --act: #1B7A22;     /* action : bouton plein */
+  --act-p: #166A1C;   /* action au survol */
+  --act-t: #1B7A22;   /* action en texte (liens) */
+  --brand: #2CB834;   /* marque : jamais pour du texte (trait du lien actif, point « En service ») */
+  --acc-rule: #23962A; /* filet de la colonne « pour vous » */
+  --ink: #0F1512;     /* bandeau sombre */
+  --ring: #1B7A22;    /* anneau de focus */
+  --err: #B3261E;
+  --err-bg: #FBE9E8;
+  --bezel: #15211A;
+  --logo-f: grayscale(1);   /* logos d'outils : niveaux de gris */
+  --logo-inv: grayscale(1); /* logos noirs sur transparent (Prisma, Next.js) : inversés en sombre */
+  --dev-sh: 0 1px 2px rgba(21, 33, 26, .12), 0 48px 80px -36px rgba(21, 33, 26, .50);
+  /* constantes : identiques dans les deux thèmes (bandeau sombre) */
+  --ink-t1: #E6ECE7;
+  --ink-t2: #AAB7AE;
+  --ink-act: #4CC954;
+  --ink-rule: rgba(230, 236, 231, .16);
+  --ink-dot: rgba(230, 236, 231, .30);
+  --dev-sh-ink: 0 0 0 1px rgba(230, 236, 231, .10), 0 48px 80px -30px rgba(0, 0, 0, .85);
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #020617;
-    --foreground: #F8FAFC;
+.dark {
+  --bg: #0F1512;
+  --surface: #18201B;
+  --soft: #232D27;
+  --tint: #173A1D;
+  --div: #2A352E;
+  --bd: #2A352E;
+  --field: #5F6F65;
+  --t1: #E6ECE7;
+  --t2: #AAB7AE;
+  --t3: #8D9C92;
+  --act-t: #4CC954;
+  --act-p: #208526;
+  --acc-rule: #2CB834;
+  --ink: #173A1D;
+  --ring: #2CB834;
+  --err: #FF8E85;
+  --err-bg: #3B1B19;
+  --bezel: #2A352E;
+  --logo-f: grayscale(1) brightness(1.5);
+  --logo-inv: grayscale(1) invert(1);
+  --dev-sh: 0 0 0 1px rgba(230, 236, 231, .08), 0 48px 80px -30px rgba(0, 0, 0, .85);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper font-sans text-[17px] leading-[1.65] text-ink antialiased;
+    /* hauteur du bandeau de consentement (posée par ConsentBanner tant qu'il est affiché) : il ne cache jamais le pied de page */
+    padding-bottom: var(--consent-h, 0px);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  position: relative;
+/* Classes utilitaires de la charte (documentées dans docs/refonte-conventions.md). */
+@layer components {
+  /* conteneur : 1280 px, gouttières 20 px (32 px dès 900 px) ; grille de 12 colonnes dès 900 px (colonne 72 px, gouttière 32 px) */
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-5 desk:px-8; }
+  .g12 { @apply desk:grid desk:grid-cols-12 desk:gap-x-8; }
+
+  /* typographie : Montserrat 800 pour les titres, Poppins pour le texte */
+  .display { @apply font-extrabold leading-[1.04] tracking-[-0.035em]; font-size: clamp(36px, 6vw + 14px, 52px); }
+  .display > span { @apply block text-balance; }
+  .display-l { @apply leading-[1.06]; font-size: clamp(30px, 4vw + 15px, 44px); }
+  .h-sec { @apply font-extrabold leading-[1.08] tracking-[-0.03em] text-balance; font-size: clamp(29px, 3vw + 18px, 36px); }
+  .lede { @apply max-w-[52ch] text-[18px] leading-[1.6] text-ink-soft text-pretty desk:text-[20px]; }
+  .meta { @apply text-[14px] leading-[1.5] text-ink-soft; }
+  /* bureau (dès 900 px) : titres plus grands (base.css de la maquette) */
+  @media (min-width: 900px) {
+    .display { font-size: clamp(48px, 5.15vw, 66px); }
+    .display-l { font-size: clamp(44px, 4.4vw, 58px); }
+    .h-sec { font-size: clamp(38px, 3.6vw, 46px); }
+  }
+
+  /* lien courant : souligné fin, couleur d'action */
+  .lnk {
+    @apply font-semibold text-action-text underline decoration-1 underline-offset-[5px] hover:decoration-2;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  }
+  .lnk:hover { text-decoration-color: currentColor; }
+  .lnk-b { @apply inline-flex min-h-12 items-center; }
+
+  /* bandeau de consentement : « Accepter » et « Refuser » strictement identiques (contour encre, fond transparent) */
+  .consent-btn { @apply min-h-12 cursor-pointer rounded-btn bg-transparent px-4 text-[15px] font-semibold leading-none text-ink shadow-btn-outline; }
+  .consent-btn:hover { background: color-mix(in srgb, var(--t1) 6%, transparent); }
+  .consent-btn:active { background: color-mix(in srgb, var(--t1) 12%, transparent); }
+  .dark .consent-btn:hover { background: color-mix(in srgb, var(--t1) 8%, transparent); }
+  .dark .consent-btn:active { background: color-mix(in srgb, var(--t1) 14%, transparent); }
+  .consent :focus-visible { outline-width: 2px; outline-offset: 2px; }
+  .consent { animation: consent-in .15s ease-out both; }
+
+  /* icône : trait 2, couleur du texte, 1,25 em */
+  .i { @apply h-[1.25em] w-[1.25em] flex-none fill-none stroke-current; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* logo d'outil : niveaux de gris (jamais de couleur de marque) ; .logo-inv pour les logos noirs */
+  .logo-tool { @apply h-[22px] w-[22px] object-contain opacity-80; filter: var(--logo-f); }
+  .logo-tool.logo-inv { filter: var(--logo-inv); }
+
+  /* bandeau sombre : les variables de texte sont redéfinies, les composants enfants s'adaptent seuls */
+  .band-night {
+    --ring: #2CB834;
+    --t1: var(--ink-t1);
+    --t2: var(--ink-t2);
+    --bd: var(--ink-dot);
+    --act-t: var(--ink-act);
+    --div: var(--ink-rule);
+    --logo-f: grayscale(1) brightness(1.5);
+    --logo-inv: grayscale(1) invert(1);
+  }
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 100;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
-  opacity: 0.4;
+/* Utilitaires : bandeau de défilement des téléphones sans barre visible. */
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-:focus-visible {
-  outline: 2px solid var(--primary);
-  outline-offset: 2px;
-  border-radius: 4px;
+/* UNE SEULE animation sur tout le site : l'entrée du héros de l'accueil (classes réservées à ce héros). */
+@media (prefers-reduced-motion: no-preference) {
+  .enter-rise { animation: enter-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .enter-rise-1 { animation-delay: .08s; }
+  .enter-rise-2 { animation-delay: .14s; }
+  .enter-rise-3 { animation-delay: .2s; }
+  .enter-lift { animation: enter-lift .9s cubic-bezier(.2, .7, .2, 1) .12s both; }
 }
+@keyframes consent-in { from { opacity: 0; } }
+@keyframes enter-rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes enter-lift { from { opacity: 0; transform: translateY(56px); } }
 
-.tap-target {
-  min-width: 48px;
-  min-height: 48px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
 }

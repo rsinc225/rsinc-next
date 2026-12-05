@@ -1,66 +1,49 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Poppins } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "@/styles/phone-mock.css";
+import "@/styles/legal.css";
+import { ConsentBanner } from "@/components/consent/ConsentBanner";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { QuoteBar } from "@/components/shared/QuoteBar";
+import { QuoteBarGate } from "@/components/shared/QuoteBarGate";
+import { COMPANY, SITE } from "@/lib/site";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
+// Titres : Montserrat 700 et 800. Texte : Poppins 400, 500, 600.
 const montserrat = Montserrat({
   subsets: ["latin"],
+  weight: ["700", "800"],
   variable: "--font-montserrat",
   display: "swap",
 });
 
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+// Titre, description, adresse canonique et blocs de partage : propres à chaque page (src/lib/metadata.ts), jamais dans le layout.
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rsincdigital.online"),
-  title: {
-    default: "RSINC - Rehoboth Sther.Inc | Agence Digitale Premium",
-    template: "%s | RSINC",
-  },
-  applicationName: "RSINC Digital",
-  description:
-    "Agence digitale en Côte d’Ivoire spécialisée en développement web et mobile, intégration Mobile Money, UX/UI et automatisation pour maximiser le ROI.",
-  authors: [{ name: "RSINC Digital", url: "https://rsincdigital.online" }],
-  creator: "RSINC Digital",
-  publisher: "RSINC Digital",
+  metadataBase: new URL(SITE.url),
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.name,
   category: "Business",
   keywords: [
-    "agence digitale",
-    "développement web",
-    "développement mobile",
+    "application Android",
+    "site web",
     "Mobile Money",
-    "UX UI",
-    "SEO",
+    "paiement Mobile Money",
     "Abidjan",
     "Côte d’Ivoire",
     "RSINC",
   ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: "RSINC Digital | Accélérez votre croissance",
-    description:
-      "Solutions digitales ROI-first : web, mobile, Mobile Money et automatisation pour convertir plus vite.",
-    siteName: "RSINC Digital",
-    locale: "fr_FR",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "RSINC Digital",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "RSINC Digital | Accélérez votre croissance",
-    description:
-      "Solutions digitales ROI-first : web, mobile, Mobile Money et automatisation pour convertir plus vite.",
-    images: ["/og-image.png"],
-  },
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", type: "image/png" }],
@@ -83,50 +66,44 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gtmId = "GTM-KKVPPRKW";
   const organizationLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "RSINC Digital",
-    url: "https://rsincdigital.online",
-    logo: "https://rsincdigital.online/icons/icon-512.png",
-    email: "contact@rsincdigital.online",
+    name: SITE.name,
+    url: SITE.url,
+    logo: `${SITE.url}/icons/icon-512.png`,
+    email: SITE.email,
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Abidjan",
+      addressLocality: COMPANY.city,
       addressCountry: "CI",
-      streetAddress: "Port-Bouet Adjoufou",
+      streetAddress: COMPANY.district,
     },
-    sameAs: [
-      "https://www.facebook.com/share/17nr1gf1mJ/",
-      "https://www.linkedin.com/in/assemien-ines-martial-d-n-douba-087482377/",
-    ],
+    sameAs: [SITE.facebookUrl, SITE.linkedinUrl],
   };
 
   return (
-    <html lang="fr" suppressHydrationWarning>
-      <body className={`${montserrat.variable} font-sans antialiased`}>
-        <Script id="gtm-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
-window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
-        </Script>
-        <Script
-          src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}
-          strategy="afterInteractive"
-        />
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+    <html lang="fr" className={`${montserrat.variable} ${poppins.variable}`} suppressHydrationWarning>
+      <body>
         <Script id="ld-organization" type="application/ld+json" strategy="afterInteractive">
           {JSON.stringify(organizationLd)}
         </Script>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-btn-sm focus:bg-ink focus:px-[18px] focus:py-3 focus:font-semibold focus:text-paper"
+          >
+            Aller au contenu
+          </a>
+          <ConsentBanner />
+          <SiteHeader />
+          <main id="main">
+            {children}
+            <QuoteBarGate>
+              <QuoteBar />
+            </QuoteBarGate>
+          </main>
+          <SiteFooter />
         </ThemeProvider>
       </body>
     </html>
