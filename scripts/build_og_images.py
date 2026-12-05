@@ -1,27 +1,28 @@
 """Build 5 Open Graph images (1200x630 JPG) for RSINC site pages.
 
-Composition typographique simple, palette issue de la charte.
-Chaque image vise < 100 KB (quality 85, progressive).
+Une seule mise en page, partagee par les cinq images : fond vert plat,
+texte blanc, filet blanc, bandeau bas vert fonce. Seule la page d'accueil
+porte le logo. Chaque image vise < 100 KB (quality 85, progressive).
 """
 from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 
-PUBLIC_OG = Path(__file__).resolve().parent.parent / "public" / "og"
+ROOT = Path(__file__).resolve().parent.parent
+PUBLIC_OG = ROOT / "public" / "og"
 PUBLIC_OG.mkdir(parents=True, exist_ok=True)
-PUBLIC_LOGOS = Path(__file__).resolve().parent.parent / "public" / "logos"
-PUBLIC_TEAM = Path(__file__).resolve().parent.parent / "public" / "team"
+PUBLIC_LOGOS = ROOT / "public" / "logos"
 
 # Charte
 PRIMARY = (30, 143, 42)        # #1E8F2A
-PRIMARY_RGB = "#1E8F2A"
-SECONDARY = (79, 70, 229)      # indigo
-SLATE_DARK = (2, 6, 23)        # #020617
+BAND = (16, 96, 28)            # #10601C
 WHITE = (255, 255, 255)
-MUTED = (203, 213, 225)        # slate-300
 
 W, H = 1200, 630
+MARGIN = 80
+RIGHT_LIMIT = W - MARGIN       # le texte ne depasse jamais x=1120
+BAND_TOP = H - 90
+BAND_RIGHT = "ABIDJAN  /  CÔTE D'IVOIRE"
 
-# Polices Windows dispo, fallback DejaVu
 FONT_CANDIDATES_BOLD = [
     "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf",
     r"C:\Windows\Fonts\Montserrat-Bold.ttf",
@@ -44,261 +45,126 @@ def get_font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
     return ImageFont.load_default()
 
 
-def make_gradient(width: int, height: int, top: tuple, bottom: tuple) -> Image.Image:
-    base = Image.new("RGB", (width, height), top)
-    top_r, top_g, top_b = top
-    bot_r, bot_g, bot_b = bottom
-    draw = ImageDraw.Draw(base)
-    for y in range(height):
-        t = y / max(1, height - 1)
-        r = int(top_r + (bot_r - top_r) * t)
-        g = int(top_g + (bot_g - top_g) * t)
-        b = int(top_b + (bot_b - top_b) * t)
-        draw.line([(0, y), (width, y)], fill=(r, g, b))
-    return base
-
-
-def draw_logo_mark(draw: ImageDraw.ImageDraw, x: int, y: int, size: int) -> None:
-    """Carré vert + R blanc stylise (mark de substitution)."""
-    draw.rounded_rectangle(
-        [x, y, x + size, y + size], radius=int(size * 0.18), fill=WHITE
-    )
-    draw.rounded_rectangle(
-        [x + 8, y + 8, x + size - 8, y + size - 8],
-        radius=int(size * 0.14),
-        fill=PRIMARY,
-    )
-    font = get_font(int(size * 0.55), bold=True)
-    draw.text(
-        (x + size // 2, y + size // 2),
-        "R",
-        font=font,
-        fill=WHITE,
-        anchor="mm",
-    )
-
-
 def save(img: Image.Image, name: str) -> tuple[str, int]:
     out = PUBLIC_OG / name
     img.save(out, "JPEG", quality=85, optimize=True, progressive=True)
     return str(out), out.stat().st_size
 
 
-def build_home() -> tuple[str, int]:
-    img = make_gradient(W, H, PRIMARY, (16, 96, 28))
+def paste_logo(img: Image.Image, x: int, y: int, size: int) -> None:
+    """Logo reel, carre a coins arrondis."""
+    logo = Image.open(PUBLIC_LOGOS / "rsinc-light.jpg").convert("RGB")
+    logo = logo.resize((size, size), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, size - 1, size - 1], radius=size // 5, fill=255
+    )
+    img.paste(logo, (x, y), mask)
+
+
+def render(
+    name: str,
+    title_lines: list[str],
+    subtitle_lines: list[str],
+    band_left: str,
+    *,
+    logo: bool = False,
+    title_y: int | None = None,
+    rule_y: int | None = None,
+    sub_y: int | None = None,
+    sub_step: int = 65,
+) -> tuple[str, int]:
+    """Compose une image de partage.
+
+    Titre : 1 ligne a 160 px, ou 2 lignes a 120 px (interligne 130).
+    """
+    two = len(title_lines) > 1
+    size, step = (120, 130) if two else (160, 0)
+    if title_y is None:
+        title_y = 70 if two else 100
+    if rule_y is None:
+        rule_y = 345 if two else 280
+    if sub_y is None:
+        sub_y = 385 if two else 330
+
+    img = Image.new("RGB", (W, H), PRIMARY)
     draw = ImageDraw.Draw(img)
-    title_font = get_font(170, bold=True)
-    sub_font = get_font(40, bold=False)
+    title_font = get_font(size, bold=True)
+    sub_font = get_font(38, bold=False)
     tag_font = get_font(28, bold=True)
-    # Logo mark
-    draw_logo_mark(draw, 70, 70, 130)
-    draw.text((230, 130), "RSINC", font=title_font, fill=WHITE)
-    # Tagline
+
+    if logo:
+        paste_logo(img, MARGIN, 60, 96)
+
+    for i, line in enumerate(title_lines):
+        draw.text((MARGIN, title_y + i * step), line, font=title_font, fill=WHITE)
+        assert MARGIN + draw.textlength(line, font=title_font) <= RIGHT_LIMIT, line
+
+    draw.rectangle([MARGIN, rule_y, MARGIN + 140, rule_y + 10], fill=WHITE)
+
+    for i, line in enumerate(subtitle_lines):
+        draw.text((MARGIN, sub_y + i * sub_step), line, font=sub_font, fill=WHITE)
+        assert MARGIN + draw.textlength(line, font=sub_font) <= RIGHT_LIMIT, line
+
+    # Bandeau bas : phrase a gauche, lieu a droite, sans collision
+    draw.rectangle([0, BAND_TOP, W, H], fill=BAND)
+    draw.text((MARGIN, H - 50), band_left, font=tag_font, fill=WHITE)
     draw.text(
-        (80, 250),
-        "Sites, applications, Mobile Money.",
-        font=sub_font,
-        fill=WHITE,
+        (RIGHT_LIMIT, H - 50), BAND_RIGHT, font=tag_font, fill=WHITE, anchor="rm"
     )
-    draw.text(
-        (80, 300),
-        "Depuis Abidjan, pour la Cote d'Ivoire.",
-        font=sub_font,
-        fill=WHITE,
+    left_end = MARGIN + draw.textlength(band_left, font=tag_font)
+    right_start = RIGHT_LIMIT - draw.textlength(BAND_RIGHT, font=tag_font)
+    assert left_end + 40 <= right_start, band_left
+    return save(img, name)
+
+
+def build_home() -> tuple[str, int]:
+    return render(
+        "home.jpg",
+        ["RSINC", "Digital"],
+        ["Pour les commerçants et PME de Côte d'Ivoire."],
+        "Application · site · paiement",
+        logo=True,
+        title_y=160,
+        rule_y=435,
+        sub_y=475,
     )
-    # Footer
-    draw.rectangle([0, H - 6, W, H], fill=WHITE)
-    draw.text(
-        (80, H - 60),
-        "RSINCDIGITAL.ONLINE",
-        font=tag_font,
-        fill=WHITE,
-    )
-    draw.text(
-        (W - 80, H - 60),
-        "Agence digitale premium",
-        font=tag_font,
-        fill=WHITE,
-        anchor="rm",
-    )
-    return save(img, "home.jpg")
 
 
 def build_about() -> tuple[str, int]:
-    img = Image.new("RGB", (W, H), SLATE_DARK)
-    draw = ImageDraw.Draw(img)
-    title_font = get_font(150, bold=True)
-    sub_font = get_font(36, bold=False)
-    tag_font = get_font(26, bold=True)
-    # Title
-    draw.text((80, 110), "A propos", font=title_font, fill=WHITE)
-    # Accent bar
-    draw.rectangle([80, 280, 220, 290], fill=PRIMARY)
-    # Subtitle
-    draw.text(
-        (80, 320),
-        "Rehoboth Sther Inc.",
-        font=sub_font,
-        fill=WHITE,
+    return render(
+        "about.jpg",
+        ["J'ai construit", "RSINC+."],
+        ["Je l'exploite chaque jour. Fondateur, à Abidjan."],
+        "À propos de RSINC Digital",
     )
-    draw.text(
-        (80, 370),
-        "N'douba Assemien Martial, fondateur.",
-        font=sub_font,
-        fill=MUTED,
-    )
-    draw.text(
-        (80, 420),
-        "Solo, base a Abidjan. Code, design, livraison.",
-        font=sub_font,
-        fill=MUTED,
-    )
-    # CEO medallion
-    ceo_src = PUBLIC_TEAM / "ceo.jpg"
-    if ceo_src.exists():
-        ceo = Image.open(ceo_src).convert("RGB")
-        ceo.thumbnail((360, 360), Image.LANCZOS)
-        # Circular mask
-        mask = Image.new("L", ceo.size, 0)
-        ImageDraw.Draw(mask).ellipse([0, 0, ceo.size[0], ceo.size[1]], fill=255)
-        cx, cy = W - 80 - ceo.size[0] // 2, H // 2
-        img.paste(ceo, (cx - ceo.size[0] // 2, cy - ceo.size[1] // 2), mask)
-        # Ring
-        ring_draw = ImageDraw.Draw(img)
-        ring_w = max(ceo.size)
-        ring_draw.ellipse(
-            [
-                cx - ring_w // 2 - 8,
-                cy - ring_w // 2 - 8,
-                cx + ring_w // 2 + 8,
-                cy + ring_w // 2 + 8,
-            ],
-            outline=PRIMARY,
-            width=8,
-        )
-    # Footer
-    draw.rectangle([0, H - 6, W, H], fill=PRIMARY)
-    draw.text((80, H - 55), "RSINC", font=tag_font, fill=WHITE)
-    draw.text(
-        (W - 80, H - 55),
-        "Notre histoire",
-        font=tag_font,
-        fill=WHITE,
-        anchor="rm",
-    )
-    return save(img, "about.jpg")
 
 
 def build_services() -> tuple[str, int]:
-    img = make_gradient(W, H, PRIMARY, SECONDARY)
-    draw = ImageDraw.Draw(img)
-    title_font = get_font(140, bold=True)
-    sub_font = get_font(38, bold=False)
-    item_font = get_font(32, bold=True)
-    draw.text((80, 100), "Nos services", font=title_font, fill=WHITE)
-    draw.rectangle([80, 260, 240, 270], fill=WHITE)
-    items = [
-        "- Sites web performants",
-        "- Applications mobiles (Flutter)",
-        "- Integration Mobile Money",
-        "- Automatisations & bots",
-    ]
-    y = 320
-    for it in items:
-        draw.text((80, y), it, font=item_font, fill=WHITE)
-        y += 60
-    draw.text(
-        (80, H - 80),
-        "RSINCDIGITAL.ONLINE",
-        font=get_font(26, bold=True),
-        fill=WHITE,
+    return render(
+        "services.jpg",
+        ["Ce que j'ai", "déjà construit"],
+        ["Et ce que je peux faire pour vous."],
+        "Construire, encaisser, faire tourner",
     )
-    return save(img, "services.jpg")
 
 
 def build_portfolio() -> tuple[str, int]:
-    img = Image.new("RGB", (W, H), SLATE_DARK)
-    draw = ImageDraw.Draw(img)
-    title_font = get_font(140, bold=True)
-    sub_font = get_font(36, bold=False)
-    tag_font = get_font(26, bold=True)
-    draw.text((80, 100), "Realisations", font=title_font, fill=WHITE)
-    draw.rectangle([80, 260, 220, 270], fill=PRIMARY)
-    draw.text(
-        (80, 310),
-        "Projets internes, open source,",
-        font=sub_font,
-        fill=WHITE,
+    return render(
+        "portfolio.jpg",
+        ["Réalisations"],
+        ["Une application en service, des outils en ligne."],
+        "RSINC+ et quatre autres projets",
     )
-    draw.text(
-        (80, 360),
-        "et un projet en production.",
-        font=sub_font,
-        fill=MUTED,
-    )
-    # Decorative project cards
-    cards = [
-        ("RSINC+", PRIMARY),
-        ("Grahik", SECONDARY),
-        ("VibeShop", (220, 38, 38)),
-        ("PostFlow", (234, 179, 8)),
-    ]
-    cx0, cy0 = 80, 440
-    cw, ch, gap = 240, 110, 20
-    for i, (label, color) in enumerate(cards):
-        x = cx0 + i * (cw + gap)
-        draw.rounded_rectangle(
-            [x, cy0, x + cw, cy0 + ch], radius=14, fill=(15, 23, 42)
-        )
-        draw.rounded_rectangle(
-            [x, cy0, x + 10, cy0 + ch], radius=4, fill=color
-        )
-        draw.text(
-            (x + 30, cy0 + ch // 2),
-            label,
-            font=get_font(30, bold=True),
-            fill=WHITE,
-            anchor="lm",
-        )
-    return save(img, "portfolio.jpg")
 
 
 def build_contact() -> tuple[str, int]:
-    img = Image.new("RGB", (W, H), PRIMARY)
-    draw = ImageDraw.Draw(img)
-    title_font = get_font(160, bold=True)
-    sub_font = get_font(38, bold=False)
-    tag_font = get_font(28, bold=True)
-    draw.text((80, 100), "Contact", font=title_font, fill=WHITE)
-    draw.rectangle([80, 280, 220, 290], fill=WHITE)
-    draw.text(
-        (80, 330),
-        "Devis gratuit. Réponse sous 24 h.",
-        font=sub_font,
-        fill=WHITE,
-    )
-    draw.text(
-        (80, 395),
-        "E-mail : contact@rsincdigital.online",
-        font=sub_font,
-        fill=WHITE,
-    )
-    # Bottom CTA bar
-    draw.rectangle([0, H - 90, W, H], fill=(16, 96, 28))
-    draw.text(
-        (80, H - 50),
+    return render(
+        "contact.jpg",
+        ["Contact"],
+        ["Devis gratuit. Réponse sous 24 h.", "E-mail : contact@rsincdigital.online"],
         "Discutons de votre projet",
-        font=tag_font,
-        fill=WHITE,
     )
-    draw.text(
-        (W - 80, H - 50),
-        "ABIDJAN  /  CÔTE D'IVOIRE",
-        font=tag_font,
-        fill=WHITE,
-        anchor="rm",
-    )
-    return save(img, "contact.jpg")
 
 
 def main() -> None:
