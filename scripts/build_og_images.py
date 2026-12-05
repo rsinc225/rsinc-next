@@ -23,11 +23,13 @@ W, H = 1200, 630
 
 # Polices Windows dispo, fallback DejaVu
 FONT_CANDIDATES_BOLD = [
+    "/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf",
     r"C:\Windows\Fonts\Montserrat-Bold.ttf",
     r"C:\Windows\Fonts\arialbd.ttf",
     r"C:\Windows\Fonts\segoeuib.ttf",
 ]
 FONT_CANDIDATES_REG = [
+    "/usr/share/fonts/truetype/msttcorefonts/Arial.ttf",
     r"C:\Windows\Fonts\Montserrat-Regular.ttf",
     r"C:\Windows\Fonts\arial.ttf",
     r"C:\Windows\Fonts\segoeui.ttf",
@@ -271,19 +273,13 @@ def build_contact() -> tuple[str, int]:
     draw.rectangle([80, 280, 220, 290], fill=WHITE)
     draw.text(
         (80, 330),
-        "Reponse sous 48h ouvrees.",
+        "Devis gratuit. Réponse sous 24 h.",
         font=sub_font,
         fill=WHITE,
     )
     draw.text(
-        (80, 385),
-        "WhatsApp : wa.me/2250788329117",
-        font=sub_font,
-        fill=WHITE,
-    )
-    draw.text(
-        (80, 440),
-        "Email : contact@rsincdigital.online",
+        (80, 395),
+        "E-mail : contact@rsincdigital.online",
         font=sub_font,
         fill=WHITE,
     )
@@ -297,7 +293,7 @@ def build_contact() -> tuple[str, int]:
     )
     draw.text(
         (W - 80, H - 50),
-        "ABIDJAN  /  COTE D'IVOIRE",
+        "ABIDJAN  /  CÔTE D'IVOIRE",
         font=tag_font,
         fill=WHITE,
         anchor="rm",
