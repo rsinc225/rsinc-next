@@ -16,7 +16,7 @@ export const SITE = {
 /**
  * Identité de l'entreprise : une seule source pour le pied de page, l'accueil, À propos, Services, Contact et les données structurées.
  * Ces informations sont publiques (documents légaux de l'application RSINC+). Le numéro de téléphone n'est PAS ici :
- * il ne vient que de NEXT_PUBLIC_CONTACT_PHONE pour les liens WhatsApp ; les pages légales, copiées de l'application, l'écrivent elles-mêmes.
+ * il ne vient que de NEXT_PUBLIC_CONTACT_PHONE pour les liens WhatsApp ; seuls les documents de l'application (src/content/legal/, pages /rsinc-plus/) contiennent le numéro de l'éditeur.
  */
 export const COMPANY = {
   /** Raison sociale : la graphie des documents légaux et du RCCM */
@@ -43,7 +43,10 @@ export const ROUTES = {
   contact: "/contact/",
   legal: "/mentions-legales/",
   privacy: "/politique-confidentialite/",
-  terms: "/cgu/",
+  /** Documents de l'application RSINC+ (distincts des pages légales du site) */
+  appPrivacy: "/rsinc-plus/confidentialite/",
+  appTerms: "/rsinc-plus/cgu/",
+  appLegal: "/rsinc-plus/mentions-legales/",
 } as const;
 
 export type NavLink = { label: string; href: string };

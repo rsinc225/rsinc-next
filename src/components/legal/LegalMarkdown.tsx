@@ -37,7 +37,7 @@ const COMPONENTS: Components = {
 };
 
 /**
- * Rend un document Markdown de l'application au build : tableaux, citations, listes, gras. Le HTML brut n'est pas activé
+ * Rend un document légal Markdown (site ou application) au build : tableaux, citations, listes, gras. Le HTML brut n'est pas activé
  * (aucun plugin « raw ») : seul le Markdown est interprété. La mise en forme vient de la feuille src/styles/legal.css.
  */
 export function LegalMarkdown({ source }: { source: string }) {

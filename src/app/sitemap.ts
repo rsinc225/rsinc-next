@@ -12,7 +12,9 @@ const PAGES: readonly { path: string; changeFrequency: "weekly" | "monthly" | "y
   { path: ROUTES.contact, changeFrequency: "monthly", priority: 0.8 },
   { path: ROUTES.legal, changeFrequency: "yearly", priority: 0.2 },
   { path: ROUTES.privacy, changeFrequency: "yearly", priority: 0.2 },
-  { path: ROUTES.terms, changeFrequency: "yearly", priority: 0.2 },
+  { path: ROUTES.appPrivacy, changeFrequency: "yearly", priority: 0.2 },
+  { path: ROUTES.appTerms, changeFrequency: "yearly", priority: 0.2 },
+  { path: ROUTES.appLegal, changeFrequency: "yearly", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

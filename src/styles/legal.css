@@ -1,5 +1,5 @@
-/* Pages légales : UNE seule feuille pour /politique-confidentialite, /cgu et /mentions-legales (composant LegalPage).
-   Mise en forme du Markdown des documents de l'application ; couleurs par les variables de la charte (clair et sombre). */
+/* Pages légales : UNE seule feuille pour les cinq pages légales (composant LegalPage) : /mentions-legales, /politique-confidentialite
+   et les trois documents de l'application sous /rsinc-plus/. Mise en forme du Markdown ; couleurs par les variables de la charte (clair et sombre). */
 .legal { max-width: 760px; color: var(--t2); }
 .legal h1 { margin-bottom: 20px; color: var(--t1); }
 .legal h2 { margin-top: 44px; font: 800 24px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -.02em; color: var(--t1); }
@@ -20,11 +20,9 @@
 .legal blockquote { padding: 4px 0 4px 16px; box-shadow: inset 3px 0 var(--acc-rule); color: var(--t1); }
 .legal blockquote p:first-child { margin-top: 0; }
 
-/* introduction et encadré propres au site : au-dessus du corps du document */
+/* repère « Application RSINC+ » et introduction : au-dessus du corps des documents de l'application */
+.legal .legal-eyebrow { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .02em; color: var(--t1); }
 .legal .legal-intro { margin-top: 20px; font-size: 18px; line-height: 1.6; white-space: normal; }
-.legal .legal-notice { margin-top: 24px; padding: 20px 24px; background: var(--surface); box-shadow: inset 3px 0 var(--acc-rule), 0 0 0 1px var(--div); }
-.legal .legal-notice h2 { margin-top: 0; font-size: 19px; }
-.legal .legal-notice p { margin-top: 8px; font-size: 16px; white-space: normal; }
 
 /* tableaux : cadre à défilement horizontal, en-tête en encre */
 .legal .legal-table-hint { display: none; margin-bottom: -6px; font-size: 14px; font-weight: 600; color: var(--t1); }

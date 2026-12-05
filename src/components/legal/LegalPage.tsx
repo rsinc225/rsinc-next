@@ -1,35 +1,30 @@
 import { LegalMarkdown } from "@/components/legal/LegalMarkdown";
-import { SITE_NOTICE_TITLE } from "@/content/legal-site";
-import { readLegalDocument, type LegalKey } from "@/lib/legal";
+import type { LegalDocumentSource } from "@/lib/legal";
 
 type LegalPageProps = {
-  document: LegalKey;
-  /** Phrase d'introduction, au-dessus du document */
-  intro: string;
-  /** Encadré « Sur ce site » : un paragraphe par élément (absent pour les CGU) */
-  notice?: readonly string[];
+  document: LegalDocumentSource;
+  /** Repère au-dessus du titre (documents de l'application : « Application RSINC+ ») */
+  eyebrow?: string;
+  /** Introduction (Markdown : liens permis), entre l'en-tête (titre, version, date) et le corps du document */
+  intro?: string;
 };
 
 /**
- * Page légale : titre, version et date du document, phrase d'introduction, encadré propre au site (fichier séparé),
- * puis le document de l'application. Les trois pages partagent cette mise en page et la feuille src/styles/legal.css.
+ * Page légale : en-tête du document (titre, version, date), puis éventuellement un repère et une phrase d'introduction,
+ * puis le corps. Les pages du site et celles de l'application partagent cette mise en page et la feuille src/styles/legal.css.
  */
-export function LegalPage({ document, intro, notice }: LegalPageProps) {
-  const { header, body } = readLegalDocument(document);
+export function LegalPage({ document, eyebrow, intro }: LegalPageProps) {
   return (
     <article className="wrap py-12 desk:py-20">
       <div className="legal">
-        <LegalMarkdown source={header} />
-        <p className="legal-intro">{intro}</p>
-        {notice ? (
-          <aside className="legal-notice" aria-labelledby="legal-notice-title">
-            <h2 id="legal-notice-title">{SITE_NOTICE_TITLE}</h2>
-            {notice.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </aside>
+        {eyebrow ? <p className="legal-eyebrow">{eyebrow}</p> : null}
+        <LegalMarkdown source={document.header} />
+        {intro ? (
+          <div className="legal-intro">
+            <LegalMarkdown source={intro} />
+          </div>
         ) : null}
-        <LegalMarkdown source={body} />
+        <LegalMarkdown source={document.body} />
       </div>
     </article>
   );

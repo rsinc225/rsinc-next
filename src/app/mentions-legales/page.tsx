@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal/LegalPage";
-import { LEGAL_INTRO, SITE_NOTICE } from "@/content/legal-site";
+import { readSiteDocument } from "@/lib/legal";
 import { pageMetadata } from "@/lib/metadata";
 import { ROUTES } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Mentions légales — RSINC Digital",
+  title: "Mentions légales du site — RSINC Digital",
   description:
-    "Mentions légales de Rehoboth Sther Inc. (RSINC), éditeur de l’application RSINC+ et du site rsincdigital.online : éditeur, hébergement, droit applicable.",
+    "Mentions légales du site rsincdigital.online : éditeur Rehoboth Sther Inc. (RSINC), responsable de la publication, hébergeur, contact, propriété intellectuelle, droit applicable.",
   path: ROUTES.legal,
 });
 
 export default function MentionsLegalesPage() {
-  return <LegalPage document="legalNotice" intro={LEGAL_INTRO.legalNotice} notice={SITE_NOTICE.legalNotice} />;
+  return <LegalPage document={readSiteDocument("legalNotice")} />;
 }
