@@ -1,0 +1,36 @@
+/* Pages légales : UNE seule feuille pour /politique-confidentialite, /cgu et /mentions-legales (composant LegalPage).
+   Mise en forme du Markdown des documents de l'application ; couleurs par les variables de la charte (clair et sombre). */
+.legal { max-width: 760px; color: var(--t2); }
+.legal h1 { margin-bottom: 20px; color: var(--t1); }
+.legal h2 { margin-top: 44px; font: 800 24px/1.2 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -.02em; color: var(--t1); }
+.legal h3 { margin-top: 28px; font: 700 19px/1.3 var(--font-montserrat), system-ui, sans-serif; letter-spacing: -.01em; color: var(--t1); }
+.legal h4 { margin-top: 20px; font-weight: 600; color: var(--t1); }
+.legal p, .legal ul, .legal ol, .legal blockquote, .legal .legal-table { margin-top: 14px; }
+/* les lignes d'un même paragraphe restent à la ligne comme dans le document (identité de l'éditeur, points 7.1 à 7.4 des CGU) */
+.legal p, .legal li { white-space: pre-line; }
+.legal strong { font-weight: 600; color: var(--t1); }
+.legal ul { list-style: disc; padding-left: 24px; }
+.legal ol { list-style: decimal; padding-left: 24px; }
+.legal li { margin-top: 6px; }
+.legal li > ul, .legal li > ol { margin-top: 6px; }
+.legal a { font-weight: 600; color: var(--act-t); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.legal a:hover { text-decoration-thickness: 2px; }
+.legal code { font: inherit; font-weight: 500; color: var(--t1); overflow-wrap: anywhere; }
+.legal hr { margin-top: 32px; border: 0; border-top: 1px solid var(--div); }
+.legal blockquote { padding: 4px 0 4px 16px; box-shadow: inset 3px 0 var(--acc-rule); color: var(--t1); }
+.legal blockquote p:first-child { margin-top: 0; }
+
+/* introduction et encadré propres au site : au-dessus du corps du document */
+.legal .legal-intro { margin-top: 20px; font-size: 18px; line-height: 1.6; white-space: normal; }
+.legal .legal-notice { margin-top: 24px; padding: 20px 24px; background: var(--surface); box-shadow: inset 3px 0 var(--acc-rule), 0 0 0 1px var(--div); }
+.legal .legal-notice h2 { margin-top: 0; font-size: 19px; }
+.legal .legal-notice p { margin-top: 8px; font-size: 16px; white-space: normal; }
+
+/* tableaux : cadre à défilement horizontal, en-tête en encre */
+.legal .legal-table-hint { display: none; margin-bottom: -6px; font-size: 14px; font-weight: 600; color: var(--t1); }
+@media (max-width: 639px) { .legal .legal-table-hint { display: block; } }
+.legal .legal-table { overflow-x: auto; border-top: 2px solid var(--t1); border-bottom: 2px solid var(--t1); }
+.legal table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.legal th, .legal td { padding: 10px 12px 10px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--div); }
+.legal th { font-weight: 600; color: var(--t1); border-bottom-color: var(--bd); }
+.legal tr:last-child td { border-bottom: 0; }
