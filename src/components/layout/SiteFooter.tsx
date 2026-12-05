@@ -77,7 +77,6 @@ export function SiteFooter() {
           <nav aria-label="Pages légales" className="flex flex-wrap gap-x-6">
             <Link className={LINK_SMALL} href={ROUTES.legal}>Mentions légales</Link>
             <Link className={LINK_SMALL} href={ROUTES.privacy}>Confidentialité</Link>
-            <Link className={LINK_SMALL} href={ROUTES.terms}>CGU / CGV</Link>
             <CookieSettingsButton className={`${LINK_SMALL} cursor-pointer`} />
             <a className={LINK_SMALL} href={SITE.playStoreUrl}>RSINC+ sur Google Play</a>
           </nav>

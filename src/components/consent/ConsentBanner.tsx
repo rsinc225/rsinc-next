@@ -11,6 +11,7 @@ import {
   isBannerVisible,
   subscribe,
 } from "@/components/consent/consent-store";
+import { CONSENT_BANNER_TEXT } from "@/content/legal-texts";
 import { ROUTES } from "@/lib/site";
 
 const BUTTON = "consent-btn flex-1 desk:w-[140px] desk:flex-none";
@@ -65,8 +66,7 @@ export function ConsentBanner() {
           <div className="wrap flex flex-col gap-4 py-5 desk:flex-row desk:items-center desk:justify-between desk:gap-8 desk:py-4">
             <div className="text-[14px] leading-[1.5] text-ink">
               <p>
-                Ce site utilise Google Tag Manager pour mesurer les visites (cookies et identifiants déposés sur votre
-                appareil) et, plus tard, pour de la publicité Google. Rien n’est chargé sans votre accord.{" "}
+                {CONSENT_BANNER_TEXT}{" "}
                 <Link href={ROUTES.privacy} className="lnk -my-3.5 inline-block py-3.5">
                   Politique de confidentialité
                 </Link>

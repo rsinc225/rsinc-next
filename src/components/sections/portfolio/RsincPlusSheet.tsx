@@ -1,3 +1,4 @@
+import { AppDocuments } from "@/components/sections/portfolio/AppDocuments";
 import { FeatureList } from "@/components/sections/portfolio/FeatureList";
 import { ScreenFlow } from "@/components/sections/portfolio/ScreenFlow";
 import { ToolsRow } from "@/components/sections/portfolio/ToolsRow";
@@ -30,6 +31,7 @@ export function RsincPlusSheet() {
         <ScreenFlow key={flow.title} flow={flow} />
       ))}
       <ToolsRow />
+      <AppDocuments />
       <ScreensNote withIndependenceNote className="mt-12" />
     </NightBand>
   );
