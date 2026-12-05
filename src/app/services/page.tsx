@@ -1,47 +1,27 @@
-import Services from "@/components/sections/Services";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import type { Metadata } from "next";
+import { BoutiqueBlock } from "@/components/sections/services/BoutiqueBlock";
+import { ServicesHeader } from "@/components/sections/services/ServicesHeader";
+import { ServicesRegistry } from "@/components/sections/services/ServicesRegistry";
+import { pageMetadata } from "@/lib/metadata";
+import { ROUTES } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Nos Services | RSINC",
-  description: "Découvrez nos services digitaux premium : développement web, mobile, SEO, IA et automatisation.",
-  alternates: { canonical: "/services" },
-  openGraph: {
-    type: "website",
-    url: "/services",
-    title: "Nos Services | RSINC",
-    description:
-      "Sites, applications, Mobile Money, automatisations. Services digitaux premium depuis Abidjan.",
-    siteName: "RSINC Digital",
-    locale: "fr_CI",
-    images: [
-      {
-        url: "/og/services.jpg",
-        width: 1200,
-        height: 630,
-        alt: "RSINC - Sites, applications, Mobile Money, automatisations",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nos Services | RSINC",
-    description:
-      "Sites, applications, Mobile Money, automatisations. Services digitaux premium depuis Abidjan.",
-    images: ["/og/services.jpg"],
-  },
-};
+const TITLE = "Services — ce que j’ai déjà construit, et ce que je peux faire pour vous — RSINC Digital";
+const DESCRIPTION =
+  "Chaque savoir-faire s’appuie sur quelque chose qui existe et qui tourne : l’application RSINC+, un projet du portfolio, ou la boutique de Port-Bouët.";
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: ROUTES.services,
+  ogImage: { url: "/og/services.jpg", alt: "RSINC Digital, services" },
+});
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text">
-      <Navbar />
-      <div className="pt-20">
-        <h1 className="sr-only">Nos Services</h1>
-        <Services />
-      </div>
-      <Footer />
-    </main>
+    <>
+      <ServicesHeader />
+      <ServicesRegistry />
+      <BoutiqueBlock />
+    </>
   );
 }
