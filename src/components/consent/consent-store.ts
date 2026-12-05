@@ -40,12 +40,16 @@ export function isBannerVisible(current: ConsentState): boolean {
   return current.ready && (current.panelOpen || (current.choice === null && !current.dismissed));
 }
 
-/** Lit le choix mémorisé (une fois, côté navigateur) ; GTM ne se charge que si le choix est « accepté ». */
+/**
+ * Lit le choix mémorisé (une fois, côté navigateur) ; GTM ne se charge que si le choix est « accepté ».
+ * Sans choix valable (jamais choisi, choix expiré après 6 mois, stockage vidé), les cookies Google restants sont effacés.
+ */
 export function initConsent(): void {
   if (state.ready) return;
   const choice = readConsent();
   update({ ready: true, choice });
   if (choice === "accepted") loadGtm();
+  else clearGoogleCookies();
 }
 
 export function openConsent(): void {
@@ -63,10 +67,14 @@ export function chooseConsent(choice: ConsentChoice): void {
 
   if (saved && choice === "accepted") loadGtm();
   // GTM ne se décharge pas : passer d'accepté à refusé efface les cookies Google déjà posés, puis recharge la page.
-  if (saved && choice === "refused" && previous === "accepted") {
+  // Tout refus efface les cookies Google, même si le choix précédent a expiré ou si le stockage a été vidé (previous === null).
+  // Le rechargement n'est utile que si GTM tournait dans cette page.
+  if (saved && choice === "refused") {
     clearGoogleCookies();
-    window.location.reload();
-    return;
+    if (previous === "accepted") {
+      window.location.reload();
+      return;
+    }
   }
 
   update({
