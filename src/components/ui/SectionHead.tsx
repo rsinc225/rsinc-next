@@ -10,7 +10,7 @@ type SectionHeadProps = {
 /** En-tête de section : titre (h2) sur 7 colonnes, chapeau sur 5, alignés en bas. */
 export function SectionHead({ id, title, lede }: SectionHeadProps) {
   return (
-    <div className="g12 items-end">
+    <div className="sec-head g12 items-end">
       <h2 id={id} className="h-sec desk:col-span-7">
         {title}
       </h2>

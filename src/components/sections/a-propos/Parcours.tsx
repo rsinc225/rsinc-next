@@ -44,7 +44,7 @@ function Row({ title, text, link }: Entry) {
             {" "}
             <Link
               href={link.href}
-              className="inline-block font-semibold text-ink underline decoration-field underline-offset-4 hover:text-action-text hover:decoration-current"
+              className="-my-2.5 inline-block py-2.5 font-semibold text-ink underline decoration-field underline-offset-4 hover:text-action-text hover:decoration-current"
             >
               {link.label}
             </Link>

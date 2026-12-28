@@ -9,7 +9,7 @@ export function ProjectIndex() {
         <a
           key={project.id}
           href={`#${project.id}`}
-          className="group grid min-h-16 gap-1 border-b border-line py-[18px] no-underline last:border-b-0 hover:bg-soft desk:grid-cols-12 desk:items-baseline desk:gap-x-8 desk:py-[22px]"
+          className="index-row group grid min-h-16 gap-1 border-b border-line py-[18px] no-underline last:border-b-0 hover:bg-soft desk:grid-cols-12 desk:items-baseline desk:gap-x-8 desk:py-[22px]"
         >
           <b className="font-display text-[20px] font-bold leading-[1.25] tracking-[-0.015em] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-[5px] desk:col-span-3">
             {project.name}

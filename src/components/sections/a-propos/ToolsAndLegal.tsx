@@ -16,7 +16,7 @@ const TOOLS: readonly Tool[] = [
 /** Les outils (logos décoratifs : le nom est écrit à côté) et le cadre légal en lignes de reçu. */
 export function ToolsAndLegal() {
   return (
-    <Section ariaLabel="Outils et cadre légal" wrapClassName="grid gap-14 desk:grid-cols-12">
+    <Section ariaLabel="Outils et cadre légal" wrapClassName="tools-legal grid gap-14 desk:grid-cols-12">
       <div className="desk:col-span-6">
         <h2 id="h-tools" className="h-sec">Les outils que j’utilise</h2>
         <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1.5">

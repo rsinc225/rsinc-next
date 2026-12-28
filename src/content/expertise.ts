@@ -45,7 +45,7 @@ export const EXPERTISE: readonly Expertise[] = [
   {
     id: "x3",
     title: "Vente de services en ligne",
-    proof: [rsincPlus, " vend déjà des abonnements Canal+ et des services informatiques."],
+    proof: [rsincPlus, " vend déjà des abonnements Canal+ et CanalBox, et des services informatiques."],
     forYou: "Vendre un abonnement ou une prestation en quelques écrans.",
   },
   {

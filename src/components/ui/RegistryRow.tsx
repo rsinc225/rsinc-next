@@ -16,7 +16,7 @@ export function RegistryRow({ id, title, proof, forYou }: RegistryRowProps) {
   return (
     <article
       id={id}
-      className="grid scroll-mt-24 gap-3 border-b border-line pb-7 pt-[26px] last:border-b-0 desk:scroll-mt-[140px] desk:grid-cols-12 desk:gap-x-8 desk:gap-y-0 desk:p-0 [&:target>h3]:text-action-text"
+      className="reg-row grid scroll-mt-24 gap-3 border-b border-line pb-7 pt-[26px] last:border-b-0 desk:scroll-mt-[140px] desk:grid-cols-12 desk:gap-x-8 desk:gap-y-0 desk:p-0 [&:target>h3]:text-action-text"
     >
       <h3 className="text-balance text-[21px] font-bold leading-[1.25] tracking-[-0.015em] desk:col-span-4 desk:pb-8 desk:pr-6 desk:pt-[30px] desk:text-[22px]">
         {title}

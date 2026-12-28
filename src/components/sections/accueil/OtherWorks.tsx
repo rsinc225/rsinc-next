@@ -13,7 +13,7 @@ export function OtherWorks() {
   return (
     <Section labelledBy="h-proj">
       <h2 id="h-proj" className="h-sec">Autres réalisations</h2>
-      <div className="mt-10 grid gap-12 desk:mt-14 desk:grid-cols-12 desk:gap-x-8 desk:gap-y-[72px]">
+      <div className="proj-grid mt-10 grid gap-12 desk:mt-14 desk:grid-cols-12 desk:gap-x-8 desk:gap-y-[72px]">
         {FEATURED.map((work, index) => (
           <ProjectCard
             key={work.id}

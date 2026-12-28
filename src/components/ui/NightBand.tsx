@@ -15,7 +15,7 @@ export function NightBand({ labelledBy, id, children }: NightBandProps) {
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className="band-night scroll-mt-16 bg-night pb-14 pt-[72px] text-ink desk:scroll-mt-[72px] desk:pb-[72px] desk:pt-28"
+      className="band-night sec-night scroll-mt-16 bg-night pb-14 pt-[72px] text-ink desk:scroll-mt-[72px] desk:pb-[72px] desk:pt-28"
     >
       <div className="wrap">{children}</div>
     </section>

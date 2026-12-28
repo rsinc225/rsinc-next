@@ -12,8 +12,8 @@ import { ROUTES, SITE } from "@/lib/site";
 export function Hero() {
   return (
     <section aria-labelledby="h-hero" className="overflow-hidden border-b border-line pt-7 desk:pt-16 lg:pt-[72px]">
-      <div className="wrap grid desk:grid-cols-12 desk:gap-x-8">
-        <div className="desk:col-span-12 lg:col-span-7 lg:self-center lg:pb-16 xl:col-span-8">
+      <div className="hero wrap grid desk:grid-cols-12 desk:gap-x-8">
+        <div className="hero-text desk:col-span-12 lg:col-span-7 lg:self-center lg:pb-16 xl:col-span-8">
           <h1 id="h-hero" className="display display-l">
             <span className="enter-rise">Je construis votre application, votre site ou votre outil de&nbsp;paiement.</span>
           </h1>
@@ -43,7 +43,7 @@ export function Hero() {
             </span>
           </a>
         </div>
-        <div className="mt-10 flex h-[480px] justify-center overflow-hidden desk:col-span-12 lg:col-span-5 lg:mt-0 lg:h-[620px] lg:items-start lg:self-end lg:justify-end xl:col-span-4">
+        <div className="hero-phone mt-10 flex h-[480px] justify-center overflow-hidden desk:col-span-12 lg:col-span-5 lg:mt-0 lg:h-[620px] lg:items-start lg:self-end lg:justify-end xl:col-span-4">
           <PhoneFrame screen="accueil" className="enter-lift" priority />
         </div>
       </div>

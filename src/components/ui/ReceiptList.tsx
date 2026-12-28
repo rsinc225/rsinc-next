@@ -14,7 +14,7 @@ type ReceiptListProps = {
  */
 export function ReceiptList({ items, className }: ReceiptListProps) {
   return (
-    <dl className={cn("border-t border-line", className)}>
+    <dl className={cn("receipt border-t border-line", className)}>
       {items.map((item) => (
         <div key={item.label} className="flex items-baseline gap-3 border-b border-line py-[11px] text-[15px] leading-[1.45]">
           <dt className="flex min-w-0 flex-1 items-baseline gap-3 text-ink-soft after:min-w-5 after:flex-1 after:-translate-y-1 after:border-b-2 after:border-dotted after:border-rule after:content-['']">

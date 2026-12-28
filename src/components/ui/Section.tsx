@@ -24,7 +24,7 @@ const PAD = {
 /** Section de page : espacement vertical (jamais de marge entre sections) et conteneur de 1280 px. */
 export function Section({ labelledBy, ariaLabel, id, pad = "both", wrapClassName, className, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={labelledBy} aria-label={ariaLabel} className={cn(PAD[pad], className)}>
+    <section id={id} aria-labelledby={labelledBy} aria-label={ariaLabel} className={cn(PAD[pad], `sec-${pad}`, className)}>
       <div className={cn("wrap", wrapClassName)}>{children}</div>
     </section>
   );

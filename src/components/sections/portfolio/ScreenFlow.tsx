@@ -11,7 +11,7 @@ type ScreenFlowProps = { flow: Flow };
  */
 export function ScreenFlow({ flow }: ScreenFlowProps) {
   return (
-    <div id={flow.id} className="mt-[72px] scroll-mt-20 desk:grid desk:grid-cols-12 desk:gap-x-8">
+    <div id={flow.id} className="flow mt-[72px] scroll-mt-20 desk:grid desk:grid-cols-12 desk:gap-x-8">
       <h3 className="text-[clamp(24px,1.6vw+12px,30px)] font-extrabold leading-[1.15] tracking-[-0.025em] desk:col-span-7">
         {flow.title}
       </h3>

@@ -1,12 +1,12 @@
 /**
  * Écrans de l'application RSINC+ montrés sur le site : UNE seule liste.
  *
- * Captures réelles de l'app RSINC+ 2.8.6, publiées telles quelles, sans aucune retouche du contenu : décision de Ni-san du 05/12/2026
+ * Captures réelles de l'app RSINC+ 2.8.6 et 2.8.8, publiées telles quelles, sans aucune retouche du contenu : décision de Ni-san du 05/12/2026
  * (y compris la capture du récapitulatif 1000893464, publiée telle quelle sur décision du propriétaire).
  * Où chaque écran apparaît n'est écrit qu'à un endroit : les parcours (src/content/rsinc-plus.ts) et les composants des pages.
  * Fichiers dans public/screens/, nommés d'après la capture d'origine, JPEG qualité 82, métadonnées retirées. Deux formats :
- *  - 720 x 1600 (redimensionnés depuis 1080 x 2400, rapport 9:20) : les sept premières captures ;
- *  - 720 x 1560 (depuis 1080 x 2340, rapport 9:19,5 déjà celui du cadre, sans recadrage) : les trois captures 1000893464 à 1000893466.
+ *  - 720 x 1600 (rapport 9:20) : les captures 265535 à 265544 et 285998 ;
+ *  - 720 x 1560 (rapport 9:19,5 déjà celui du cadre, sans recadrage) : les captures 1000893464 à 1000893466 et 1000914996 à 1000915006.
  * Le cadre du téléphone est en 9:19,5 : l'image le couvre et se recadre par le BAS (object-position: top), jamais par le haut.
  *
  * Remplacer un écran = déposer le fichier et mettre à jour l'entrée. Un fichier manquant fait échouer le build (toSlot) :
@@ -28,7 +28,9 @@ export type ScreenId =
   | "informatique"
   | "livre-de-caisse"
   | "historique"
-  | "profil";
+  | "profil"
+  | "recherche-canalbox"
+  | "mon-equipe";
 
 type ScreenDefinition = {
   /** Nom du fichier dans public/screens/ */
@@ -58,9 +60,10 @@ const DEFINITIONS: Record<ScreenId, ScreenDefinition> = {
     caption: { title: "Accueil", text: "Solde, points, bouton Recharger, services." },
   },
   "espace-canal": {
-    file: "265550.jpg",
-    expected: "Espace Canal+ : réabonnement, modification, technicien (bientôt), réactivation, kits, code parental, astuces, transactions récentes",
-    alt: "Espace Canal+ : carte Réabonnement (chaînes réactivées en environ 1 minute), Modification, Technicien (bientôt), Réactivation, Vente de kits, Code parental, Astuces, puis trois transactions récentes de réabonnement à 5 000 F, toutes réussies, et le bouton Besoin d’aide ? WhatsApp.",
+    file: "1000914996.jpg",
+    image: SCREEN_IMAGE_195,
+    expected: "Espace Canal+ : réabonnement, modification, technicien (bientôt), réactivation, kits, code parental, astuces, transactions récentes",
+    alt: "Espace Canal+ : carte Réabonnement (chaînes réactivées en environ 1 minute), Modification, Technicien (bientôt), Réactivation, Vente de kits, Code parental, Astuces, puis trois transactions récentes de réabonnement à 5 000 F, toutes réussies, et le bouton Besoin d’aide ? WhatsApp.",
     caption: { title: "Espace Canal+", text: "Réabonner, modifier, réactiver, transactions récentes." },
   },
   "recharge-vide": {
@@ -85,10 +88,11 @@ const DEFINITIONS: Record<ScreenId, ScreenDefinition> = {
     caption: { title: "Récapitulatif avant de payer", text: "Abonné, décodeur, formule, durée, total à payer." },
   },
   "espace-partenaire": {
-    file: "265539.jpg",
-    expected: "Espace partenaire : solde et commissions, bouton Recharger, carte Réabonner un client, raccourcis",
-    alt: "Espace partenaire de RSINC+ : solde partenaire de 442 601 F, dont 415 000 F de solde rechargé et 27 601 F de commissions, mention Commission 3 % par vente, bouton Recharger, carte Réabonner un client avec le bouton Réabonner, raccourcis Vendre un kit, Retirer et Statistiques.",
-    caption: { title: "Espace partenaire", text: "Solde, commissions, bouton Recharger." },
+    file: "1000914999.jpg",
+    image: SCREEN_IMAGE_195,
+    expected: "Espace partenaire : solde et commissions, bouton Recharger, carte Canalbox « Réabonner la box d’un client », raccourcis",
+    alt: "Espace partenaire de RSINC+ : solde partenaire de 262 000 F, dont 260 000 F de solde rechargé et 2 000 F de commissions, bouton Recharger, carte CanalBox « Réabonner la box d’un client » avec le bouton Réabonner, raccourcis Vendre un kit, Retirer et Statistiques.",
+    caption: { title: "Espace partenaire", text: "Solde, commissions, réabonnement d’une box CanalBox." },
   },
   informatique: {
     file: "265544.jpg",
@@ -97,10 +101,11 @@ const DEFINITIONS: Record<ScreenId, ScreenDefinition> = {
     caption: { title: "Informatique", text: `${SITE.freeQuote}, réponse ${SITE.responseTime}, packs et formations.` },
   },
   "livre-de-caisse": {
-    file: "265543.jpg",
-    expected: "Livre de caisse, écran Mes Cashbooks : tableau de bord des livres, accès depuis l’ordinateur",
-    alt: "Livre de caisse de RSINC+, écran Mes Cashbooks : bandeau pour ouvrir ses livres depuis l’ordinateur (book.rsincdigital.online), tableau de bord avec solde total, positifs et négatifs, recherche, tri, livre Télécommande et bouton Nouveau livre.",
-    caption: { title: "Livre de caisse", text: "Tableau de bord des livres, accès depuis l’ordinateur." },
+    file: "1000915006.jpg",
+    image: SCREEN_IMAGE_195,
+    expected: "Livre de caisse, écran d’un livre : solde, entrées et sorties, 7 derniers jours, outils Crédits, Stock, Tontine, Équipe",
+    alt: "Livre de caisse de RSINC+, écran d’un livre : solde disponible à 0 F, synchronisé, entrées et sorties du jour, graphique des 7 derniers jours, outils Crédits, Stock, Tontine et Équipe, bouton Nouvelle écriture.",
+    caption: { title: "Livre de caisse", text: "Solde, sept derniers jours, crédits, stock, tontine, équipe." },
   },
   historique: {
     file: "265542.jpg",
@@ -113,6 +118,19 @@ const DEFINITIONS: Record<ScreenId, ScreenDefinition> = {
     expected: "Profil : recharges, points, filleuls, carte Parrainage, section Mon compte",
     alt: "Profil de RSINC+ : compte RSINC vérifié, 415 000 F de recharges, 0 point, 9 filleuls, carte Parrainage avec le code de parrainage et le bouton Inviter, section Mon compte avec Historique, Notifications et Modifier mes infos.",
     caption: { title: "Profil", text: "Recharges, points, parrainage, compte." },
+  },
+  "recherche-canalbox": {
+    file: "285998.jpg",
+    expected: "Réabonnement Canalbox, étape Abonné : recherche par numéro de box, d’abonnement, de compte ou de téléphone",
+    alt: "Réabonnement CanalBox dans RSINC+, étape Abonné avant Offre et Paiement : champ « Votre numéro » vide, aide pour trouver le numéro de box, d’abonnement, de compte ou de téléphone, et bouton « Rechercher mon abonnement ».",
+    caption: { title: "Retrouver l’abonnement", text: "Numéro de box, d’abonnement, de compte ou de téléphone." },
+  },
+  "mon-equipe": {
+    file: "1000915001.jpg",
+    image: SCREEN_IMAGE_195,
+    expected: "Mon équipe sans agent : conditions à accepter, bouton « Inviter un agent », Invitations",
+    alt: "Écran Mon équipe de RSINC+ : conditions de l’équipe à accepter, aucun agent pour le moment, explication (l’agent vend avec le solde de la société), bouton « Inviter un agent », choix des services de chaque agent et accès aux invitations.",
+    caption: { title: "Mon équipe", text: "Inviter un agent et choisir ses services." },
   },
 };
 
@@ -132,5 +150,5 @@ export const screenSrc = (slot: ScreenSlot): string => `/screens/${slot.file}`;
 /** Pied de légende sous les écrans. */
 export const SCREENS_NOTE = "Captures de l’application";
 export const SCREENS_DISCLAIMER =
-  "version 2.8.6. RSINC+ n’est pas une application officielle de CANAL+. Les marques et logos appartiennent à leurs propriétaires respectifs.";
+  "versions 2.8.6 et 2.8.8. RSINC+ n’est pas une application officielle de CANAL+ ni de CanalBox. Les marques et logos appartiennent à leurs propriétaires respectifs.";
 export const SCREENS_DISCLAIMER_EXTRA = "Service indépendant d’assistance et de facilitation de paiement.";

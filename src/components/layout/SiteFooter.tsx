@@ -28,7 +28,7 @@ const LEGAL = [
 function Column({ title, children }: { title?: string; children: ReactNode }) {
   return (
     <div className="desk:col-span-3">
-      {title ? <h4 className="mb-1.5 font-sans text-[14px] font-semibold leading-[1.4] text-ink">{title}</h4> : null}
+      {title ? <h2 className="mb-1.5 font-sans text-[14px] font-semibold leading-[1.4] text-ink">{title}</h2> : null}
       {children}
     </div>
   );
@@ -38,9 +38,9 @@ function Column({ title, children }: { title?: string; children: ReactNode }) {
 export function SiteFooter() {
   const whatsapp = whatsappUrl();
   return (
-    <footer className="border-t border-line pb-7 pt-14">
+    <footer className="foot border-t border-line pb-7 pt-14">
       <div className="wrap">
-        <div className="grid gap-8 desk:grid-cols-12 desk:gap-x-8">
+        <div className="foot-grid grid gap-8 desk:grid-cols-12 desk:gap-x-8">
           <Column>
             <Brand inFooter />
             <p className="mt-3 max-w-[34ch] text-[15px] text-ink-soft">
@@ -60,7 +60,7 @@ export function SiteFooter() {
             <ul>
               <FooterQuoteItem className={LINK} />
               {whatsapp ? <li><a className={LINK} href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li> : null}
-              <li><a className={LINK} href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+              <li><a className={LINK} href={`mailto:${SITE.email}`}><span>{SITE.email.split("@")[0]}@<wbr />{SITE.email.split("@")[1]}</span></a></li>
               <li><a className={LINK} href={SITE.facebookUrl} target="_blank" rel="noopener noreferrer">Facebook</a></li>
               <li><a className={LINK} href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             </ul>

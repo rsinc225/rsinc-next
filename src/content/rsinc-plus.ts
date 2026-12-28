@@ -27,17 +27,18 @@ function receipt(own: ReceiptItem): readonly ReceiptItem[] {
 }
 
 /** Reçu de l'accueil (bandeau sombre) */
-export const HOME_FACTS = receipt({ label: "Services", value: "Canal+, livre de caisse, informatique" });
+export const HOME_FACTS = receipt({ label: "Services", value: "Canal+, CanalBox, livre de caisse, informatique" });
 
 /** Reçu de la fiche du portfolio */
 export const RECEIPT = receipt({ label: "Conçue pour", value: "les connexions faibles" });
 
 export const FEATURES: readonly { title: string; text: string }[] = [
   { title: "Canal+", text: "Souscrire, renouveler, modifier sa formule." },
+  { title: "CanalBox", text: "Retrouver l’abonnement par numéro de box, d’abonnement, de compte ou de téléphone, puis réabonner." },
   { title: "Électricité prépayée", text: "Affichée sur l’écran d’accueil de l’app, indisponible pour le moment." },
   { title: "Livre de caisse", text: "Entrées, sorties, totaux et export du journal." },
   { title: "Informatique", text: `Packs, formations et ${SITE.freeQuote.toLowerCase()} sur mesure ; réponse ${SITE.responseTime}.` },
-  { title: "Revendeurs", text: "Un espace dans l’app et un portail web : ventes, recharges, gains." },
+  { title: "Revendeurs", text: "Un espace dans l’app et un portail web : ventes, recharges, gains. Le titulaire invite ses agents et choisit leurs services ; ils vendent avec le solde de la société." },
   { title: "Historique", text: "Chaque opération garde son statut, avec recherche et filtres." },
 ];
 
@@ -72,17 +73,24 @@ export const FLOWS: readonly Flow[] = [
     screens: ["recharge-vide", "recharge-remplie", "recapitulatif"],
   },
   {
+    title: "Revendre, avec son équipe",
+    intro:
+      "Le revendeur voit son solde et ses commissions, puis retrouve l’abonnement CanalBox d’un client avant de le réabonner. Le titulaire invite ses agents, qui vendent avec le solde de la société.",
+    three: true,
+    railLabel: "Espace partenaire, recherche CanalBox et équipe : trois écrans",
+    screens: ["espace-partenaire", "recherche-canalbox", "mon-equipe"],
+  },
+  {
     title: "Suivre son compte",
     intro: "Chaque opération garde son statut. Le profil rassemble recharges, points, parrainage et compte.",
-    railLabel: "Historique et profil : deux écrans",
+    railLabel: "Historique et profil : deux écrans",
     screens: ["historique", "profil"],
   },
   {
-    title: "Revendeurs, informatique, livre de caisse",
-    intro: `L’application ne se limite pas à Canal+ : un espace pour le revendeur avec son solde, ses commissions et le bouton Recharger ; l’informatique, avec ${SITE.freeQuote.toLowerCase()} et réponse ${SITE.responseTime} ; le livre de caisse, accessible aussi depuis l’ordinateur.`,
-    three: true,
-    railLabel: "Revendeurs, informatique et livre de caisse : trois écrans",
-    screens: ["espace-partenaire", "informatique", "livre-de-caisse"],
+    title: "Livre de caisse et informatique",
+    intro: `Le livre de caisse, accessible aussi depuis l’ordinateur ; l’informatique, avec ${SITE.freeQuote.toLowerCase()} et réponse ${SITE.responseTime}.`,
+    railLabel: "Livre de caisse et informatique : deux écrans",
+    screens: ["livre-de-caisse", "informatique"],
   },
 ];
 

@@ -4,6 +4,7 @@ import { ReceiptList } from "@/components/ui/ReceiptList";
 import { TextLink } from "@/components/ui/TextLink";
 import { PhoneFrame } from "@/components/shared/PhoneFrame";
 import { PhoneRail } from "@/components/shared/PhoneRail";
+import { PromoVideo } from "@/components/shared/PromoVideo";
 import { ScreensNote } from "@/components/shared/ScreensNote";
 import { HOME_FACTS } from "@/content/rsinc-plus";
 import type { ScreenId } from "@/lib/screens";
@@ -15,7 +16,7 @@ const STEPS: readonly ScreenId[] = ["recharge-vide", "recharge-remplie", "recapi
 export function RsincPlusBand() {
   return (
     <NightBand labelledBy="h-ink">
-      <div className="g12 items-start">
+      <div className="band-head g12 items-start">
         <div className="desk:col-span-6">
           <h2 id="h-ink" className="h-sec">RSINC+, mon application en service</h2>
           <p className="lede mt-[18px]">
@@ -35,6 +36,7 @@ export function RsincPlusBand() {
         ))}
       </PhoneRail>
       <ScreensNote />
+      <PromoVideo className="mt-[72px]" />
     </NightBand>
   );
 }

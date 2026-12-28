@@ -63,7 +63,7 @@ export function ConsentBanner() {
           aria-label="Cookies et mesure d’audience"
           className="consent fixed inset-x-0 bottom-0 z-40 border-t border-ink bg-paper"
         >
-          <div className="wrap flex flex-col gap-4 py-5 desk:flex-row desk:items-center desk:justify-between desk:gap-8 desk:py-4">
+          <div className="consent-in wrap flex flex-col gap-4 py-5 desk:flex-row desk:items-center desk:justify-between desk:gap-8 desk:py-4">
             <div className="text-[14px] leading-[1.5] text-ink">
               <p>
                 {CONSENT_BANNER_TEXT}{" "}

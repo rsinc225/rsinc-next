@@ -23,7 +23,7 @@ export function Registry({ children, className }: RegistryProps) {
     <div className={cn("mt-9 border-y-2 border-ink desk:mt-14", className)}>
       <div
         aria-hidden="true"
-        className="sticky top-[72px] z-[5] hidden grid-cols-12 gap-x-8 border-b border-rule bg-paper text-[14px] font-semibold text-ink-soft desk:grid"
+        className="reg-head sticky top-[72px] z-[5] hidden grid-cols-12 gap-x-8 border-b border-rule bg-paper text-[14px] font-semibold text-ink-soft desk:grid"
       >
         <span className="col-span-4 py-3.5">{LABELS.know}</span>
         <span className="col-span-4 py-3.5">{LABELS.did}</span>
@@ -31,7 +31,7 @@ export function Registry({ children, className }: RegistryProps) {
       </div>
       <div
         aria-hidden="true"
-        className="flex flex-wrap gap-x-6 gap-y-1.5 border-b border-rule py-3.5 text-[14px] font-medium text-ink-soft desk:hidden"
+        className="reg-legend flex flex-wrap gap-x-6 gap-y-1.5 border-b border-rule py-3.5 text-[14px] font-medium text-ink-soft desk:hidden"
       >
         <span className="flex items-center gap-2.5 before:h-[18px] before:w-[3px] before:rounded-sm before:bg-rule before:content-['']">
           {LABELS.did}

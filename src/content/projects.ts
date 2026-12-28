@@ -26,7 +26,7 @@ export const PROJECTS: readonly Project[] = [
   {
     id: "rsinc-plus",
     name: "RSINC+",
-    summary: "Application Android : solde rechargé en Mobile Money, Canal+, livre de caisse",
+    summary: "Application Android : solde rechargé en Mobile Money, Canal+, CanalBox, livre de caisse",
     status: IN_SERVICE,
   },
   {

@@ -13,7 +13,7 @@ const SERVICES = [
 export function BoutiqueBand() {
   return (
     <NightBand id="boutique" labelledBy="h-bout">
-      <div className="g12 desk:items-start">
+      <div className="band-head g12 desk:items-start">
         <div className="desk:col-span-6">
           <h2 id="h-bout" className="h-sec">La boutique de Port-Bouët</h2>
           <p className="lede mt-[18px]">RSINC, c’est aussi une boutique de services de proximité, au contact direct de nos clients.</p>
@@ -26,7 +26,7 @@ export function BoutiqueBand() {
           ]}
         />
       </div>
-      <dl className="mt-14 grid border-t border-line desk:grid-cols-2 desk:gap-x-8">
+      <dl className="two-col mt-14 grid border-t border-line desk:grid-cols-2 desk:gap-x-8">
         {SERVICES.map((service) => (
           <div key={service.title} className="border-b border-line py-5">
             <dt className="font-display text-[19px] font-bold leading-[1.3] tracking-[-0.01em]">{service.title}</dt>

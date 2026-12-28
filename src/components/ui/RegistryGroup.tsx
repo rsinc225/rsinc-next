@@ -13,7 +13,7 @@ export function RegistryGroup({ id, title, intro, first = false }: RegistryGroup
   return (
     <div
       id={id}
-      className={`scroll-mt-20 border-b border-rule pb-1 desk:scroll-mt-[72px] desk:grid desk:grid-cols-12 desk:items-baseline desk:gap-x-8 desk:pb-5 ${
+      className={`reg-group scroll-mt-20 border-b border-rule pb-1 desk:scroll-mt-[72px] desk:grid desk:grid-cols-12 desk:items-baseline desk:gap-x-8 desk:pb-5 ${
         first ? "pt-7 desk:pt-11" : "pt-10 desk:pt-16"
       }`}
     >
