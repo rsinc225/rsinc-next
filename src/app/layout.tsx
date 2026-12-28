@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { Montserrat, Poppins } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import "@/styles/phone-mock.css";
 import "@/styles/legal.css";
+import "@/styles/responsive.css";
 import { ConsentBanner } from "@/components/consent/ConsentBanner";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { QuoteBar } from "@/components/shared/QuoteBar";
 import { QuoteBarGate } from "@/components/shared/QuoteBarGate";
-import { COMPANY, SITE } from "@/lib/site";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE } from "@/lib/site";
+import { siteGraph } from "@/lib/structured-data";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 
 // Titres : Montserrat 700 et 800. Texte : Poppins 400, 500, 600.
@@ -28,22 +30,21 @@ const poppins = Poppins({
 });
 
 // Titre, description, adresse canonique et blocs de partage : propres à chaque page (src/lib/metadata.ts), jamais dans le layout.
+// Vérification Search Console et Bing : aucune balise si la variable est absente.
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
+  verification: {
+    ...(googleVerification ? { google: googleVerification } : {}),
+    ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+  },
   metadataBase: new URL(SITE.url),
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
   publisher: SITE.name,
   category: "Business",
-  keywords: [
-    "application Android",
-    "site web",
-    "Mobile Money",
-    "paiement Mobile Money",
-    "Abidjan",
-    "Côte d’Ivoire",
-    "RSINC",
-  ],
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     apple: [{ url: "/apple-touch-icon.png", type: "image/png" }],
@@ -66,28 +67,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE.name,
-    url: SITE.url,
-    logo: `${SITE.url}/icons/icon-512.png`,
-    email: SITE.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: COMPANY.city,
-      addressCountry: "CI",
-      streetAddress: COMPANY.district,
-    },
-    sameAs: [SITE.facebookUrl, SITE.linkedinUrl],
-  };
-
   return (
     <html lang="fr" className={`${montserrat.variable} ${poppins.variable}`} suppressHydrationWarning>
       <body>
-        <Script id="ld-organization" type="application/ld+json" strategy="afterInteractive">
-          {JSON.stringify(organizationLd)}
-        </Script>
+        <JsonLd data={siteGraph()} />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <a
             href="#main"

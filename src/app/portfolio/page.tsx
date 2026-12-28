@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { appNode, breadcrumb, graph, videoNode } from "@/lib/structured-data";
 import { OtherProjects } from "@/components/sections/portfolio/OtherProjects";
 import { PortfolioHead } from "@/components/sections/portfolio/PortfolioHead";
 import { RsincPlusSheet } from "@/components/sections/portfolio/RsincPlusSheet";
 import { pageMetadata } from "@/lib/metadata";
 import { ROUTES } from "@/lib/site";
 
-const TITLE = "Portfolio — RSINC+ et autres réalisations — RSINC Digital";
+const TITLE = "RSINC+ : réabonnement Canal+ et CanalBox | RSINC Digital";
 const DESCRIPTION =
-  "Une application en service, des outils en ligne, une contribution open source. Chaque projet avec son état réel : RSINC+, DAFlow, jyserai, PostFlow.io, Grahik.";
+  "RSINC+, application Android de réabonnement Canal+ et CanalBox avec livre de caisse et recharge Wave ou Orange. Et les autres projets de RSINC.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -19,6 +21,7 @@ export const metadata: Metadata = pageMetadata({
 export default function PortfolioPage() {
   return (
     <>
+      <JsonLd data={graph(breadcrumb("Portfolio", ROUTES.portfolio), appNode(), videoNode())} />
       <PortfolioHead />
       <RsincPlusSheet />
       <OtherProjects />

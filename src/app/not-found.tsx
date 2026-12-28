@@ -5,6 +5,7 @@ import { ROUTES } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "Page introuvable — RSINC Digital" },
+  description: "Cette page est introuvable sur rsincdigital.online.",
   robots: { index: false, follow: true },
 };
 

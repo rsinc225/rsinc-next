@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { appNode, graph, videoNode } from "@/lib/structured-data";
 import { ExpertiseRegistry } from "@/components/sections/accueil/ExpertiseRegistry";
 import { Founder } from "@/components/sections/accueil/Founder";
 import { Hero } from "@/components/sections/accueil/Hero";
@@ -7,9 +9,9 @@ import { RsincPlusBand } from "@/components/sections/accueil/RsincPlusBand";
 import { pageMetadata } from "@/lib/metadata";
 import { ROUTES } from "@/lib/site";
 
-const TITLE = "RSINC Digital — votre application, votre site ou votre outil de paiement, à Abidjan";
+const TITLE = "Application mobile et site web à Abidjan | RSINC Digital";
 const DESCRIPTION =
-  "Pour les commerçants et PME de Côte d’Ivoire : une application Android à votre nom, un site lisible sur téléphone, le paiement Mobile Money pour vos clients. Depuis Abidjan.";
+  "RSINC crée à Abidjan des applications Android, des sites web et le paiement Mobile Money (Wave, Orange) pour les commerçants et PME de Côte d’Ivoire.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
@@ -21,6 +23,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Home() {
   return (
     <>
+      <JsonLd data={graph(appNode(), videoNode())} />
       <Hero />
       <ExpertiseRegistry />
       <RsincPlusBand />
