@@ -1,0 +1,25 @@
+# RSINC Digital
+
+> RSINC Digital (Rehoboth Sther Inc., SARL) crée à Abidjan, en Côte d’Ivoire, des applications Android, des sites web et des outils avec paiement Mobile Money pour les commerçants et PME. Fondateur et développeur : N’douba Assemien Martial. Boutique : Port-Bouët, Adjoufou Casier Belleville, Abidjan.
+
+## Services
+
+- [Services](https://rsincdigital.online/services/): applications Android, sites web et espaces en ligne, paiement Mobile Money, vente de services en ligne, réseau de revendeurs, tableau de bord, livre de caisse, sécurité, mise en ligne et suivi, automatisation.
+- Boutique de proximité à Port-Bouët : accueil, Canal+, imprimerie et SAV.
+
+## RSINC+
+
+- [RSINC+ et portfolio](https://rsincdigital.online/portfolio/): application Android de RSINC, 500+ téléchargements. Réabonnement Canal+ et CanalBox, livre de caisse, espace revendeurs. On recharge son solde par Mobile Money (Wave, Orange), puis on paie avec le solde.
+- [RSINC+ sur Google Play](https://play.google.com/store/apps/details?id=com.rsinc.rsinc_canalplus)
+
+## Contact
+
+- [Demander un devis](https://rsincdigital.online/contact/): devis gratuit, réponse sous 24 h.
+- E-mail : contact@rsincdigital.online
+
+## Optional
+
+- [Accueil](https://rsincdigital.online/)
+- [À propos](https://rsincdigital.online/about/)
+- [Mentions légales](https://rsincdigital.online/mentions-legales/)
+- [Politique de confidentialité](https://rsincdigital.online/politique-confidentialite/)

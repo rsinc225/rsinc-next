@@ -5,10 +5,10 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "RSINC Digital",
     short_name: "RSINC",
     description:
-      "Agence digitale ROI-first : web, mobile, Mobile Money et automatisation.",
+      "Application Android à votre nom, site lisible sur téléphone, paiement Mobile Money pour vos clients. Depuis Abidjan.",
     start_url: "/",
     display: "standalone",
-    background_color: "#020617",
+    background_color: "#F6F8F5",
     theme_color: "#2CB834",
     icons: [
       {

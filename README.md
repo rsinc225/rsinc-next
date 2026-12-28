@@ -21,20 +21,20 @@ Ce projet est la nouvelle version du site RSINC, migré de Flutter Web vers **Ne
 
 - **Framework**: Next.js 14 (App Router)
 - **Styling**: Tailwind CSS
-- **Animations**: Framer Motion
-- **Icônes**: Lucide React
+- **Thème**: next-themes (clair/sombre, suit le système)
 - **Langage**: TypeScript
 
 ## 📁 Structure
 
 - `src/app`: Pages et Layout (App Router)
 - `src/components`: Composants réutilisables
-  - `layout`: Navbar, Footer
-  - `sections`: Hero, Services, Portfolio
-  - `ui`: Boutons, Cartes, Inputs
+  - `layout`: en-tête, navigation, pied de page
+  - `sections/<page>`: sections de chaque page (accueil, services, portfolio, a-propos, contact)
+  - `ui`: Button, Section, Registry, ReceiptList… ; `shared`: téléphones, contact, registre ; `legal`: pages légales ; `consent`: bandeau de consentement
+- `src/content`: contenu partagé (savoir-faire, projets) et documents légaux de l'application (copies exactes)
 - `src/lib`: Utilitaires et configuration
 
 ## 🎨 Design System
 
-Le thème est configuré dans `tailwind.config.ts` avec les couleurs officielles de RSINC (Vert #2CB834).
+Le thème est configuré dans `tailwind.config.ts` avec les jetons de la charte (voir `docs/refonte-conventions.md` et `src/app/globals.css`).
 Le mode sombre est supporté via la classe `dark`.

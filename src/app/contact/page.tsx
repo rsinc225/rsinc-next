@@ -1,36 +1,33 @@
 import type { Metadata } from "next";
-import ContactClient from "./ContactClient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumb, graph } from "@/lib/structured-data";
+import { DirectContact } from "@/components/sections/contact/DirectContact";
+import { PageHead } from "@/components/sections/contact/PageHead";
+import { QuoteForm } from "@/components/sections/contact/QuoteForm";
+import { Section } from "@/components/ui/Section";
+import { pageMetadata } from "@/lib/metadata";
+import { ROUTES, SITE } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact | RSINC",
-  description: "Contactez RSINC, agence digitale ivoirienne. Discutons de votre projet web, mobile ou Mobile Money. Réponse sous 24h ouvrées.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    type: "website",
-    url: "/contact",
-    title: "Contact | RSINC",
-    description:
-      "Réponse sous 48h ouvrées. contact@rsincdigital.online",
-    siteName: "RSINC Digital",
-    locale: "fr_CI",
-    images: [
-      {
-        url: "/og/contact.jpg",
-        width: 1200,
-        height: 630,
-        alt: "RSINC - Contact, réponse sous 48h ouvrées",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact | RSINC",
-    description:
-      "Réponse sous 48h ouvrées. Contactez-nous via le formulaire.",
-    images: ["/og/contact.jpg"],
-  },
-};
+const TITLE = "Devis application mobile et site web, Abidjan | RSINC";
+const DESCRIPTION =
+  `Demandez un devis à RSINC pour une application Android, un site web ou le paiement Mobile Money à Abidjan. ${SITE.freeQuote}, réponse ${SITE.responseTime}.`;
+
+export const metadata: Metadata = pageMetadata({
+  title: TITLE,
+  description: DESCRIPTION,
+  path: ROUTES.contact,
+  ogImage: { url: "/og/contact.jpg", alt: "RSINC Digital, demander un devis" },
+});
 
 export default function ContactPage() {
-  return <ContactClient />;
+  return (
+    <>
+      <JsonLd data={graph(breadcrumb("Contact", ROUTES.contact))} />
+      <PageHead />
+      <Section pad="none" className="pb-24" wrapClassName="contact-grid g12 grid gap-14">
+        <QuoteForm />
+        <DirectContact />
+      </Section>
+    </>
+  );
 }

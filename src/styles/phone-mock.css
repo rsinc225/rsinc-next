@@ -1,0 +1,12 @@
+/* Cadre de téléphone 9:19,5 autour des captures de l'application (voir src/lib/screens.ts), repris de la maquette validée
+   (design-mockups/refonte-vitrine-pro/assets/phone.css). Utilisé UNIQUEMENT par src/components/shared/PhoneFrame.tsx. */
+/* dans le bandeau sombre : la légende prend les couleurs du bandeau */
+.band-night .bezel { box-shadow: var(--dev-sh-ink), inset 0 0 0 1px rgba(255, 255, 255, .07); }
+.band-night .device figcaption { color: var(--ink-t2); }
+.band-night .device figcaption b { color: var(--ink-t1); }
+.device{flex:0 0 auto;width:336px;margin:0;scroll-snap-align:center}
+.bezel{width:336px;padding:8px;border-radius:46px;background:var(--bezel);box-shadow:var(--dev-sh),inset 0 0 0 1px rgba(255,255,255,.07)}
+.scr{position:relative;width:320px;aspect-ratio:9/19.5;border-radius:38px;overflow:hidden;background:var(--bg)}
+.scr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.device figcaption{margin-top:22px;max-width:300px;font-size:14px;line-height:1.5;color:var(--t2)}
+.device figcaption b{display:block;margin-bottom:2px;color:var(--t1);font-weight:600;font-size:15px}

@@ -1,0 +1,92 @@
+/* Téléphone et tablette. Les mises en page sont sous 1140 px : le bureau validé ne bouge pas (seule exception : la forme des boutons du rail). */
+.rail-btn { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 9999px; box-shadow: inset 0 0 0 1px var(--bd); cursor: pointer; }
+.rail-btn:disabled { opacity: .35; cursor: default; }
+
+/* ---- Tablette et téléphone ---- */
+@media (max-width: 1139.98px) {
+  .device { width: min(300px, 100%); }
+  .bezel { width: 100%; }
+  .scr { width: 100%; }
+}
+
+/* ---- Tablette : 700 à 1139 px ---- */
+@media (min-width: 700px) and (max-width: 1139.98px) {
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(250px, 33vw, 320px); column-gap: 32px; }
+  .hero > .hero-text { grid-column: 1; align-self: center; padding-bottom: 40px; }
+  .hero > .hero-phone { grid-column: 2; align-self: end; height: 560px; margin-top: 0; justify-content: flex-end; align-items: flex-start; }
+
+  .rail { justify-content: safe center; }
+  .rail > .device { flex: 1 1 0; min-width: 0; max-width: 290px; }
+  .rail figcaption { max-width: 100%; }
+
+  .sec-head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 28px; align-items: end; }
+  .sec-head > * { grid-column: auto; }
+  .sec-head > p { margin-top: 0; }
+  .band-head { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+  .band-head > * { grid-column: auto; }
+  .band-head > dl { margin-top: 6px; }
+
+  .reg-head { display: grid; top: 64px; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+  .reg-head > span { grid-column: auto; }
+  .reg-head > span:last-child { padding-left: 16px; }
+  .reg-legend { display: none; }
+  .reg-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 0; padding: 0; }
+  .reg-row > * { grid-column: auto; padding-top: 24px; padding-bottom: 26px; }
+  .reg-row > h3 { padding-right: 0; font-size: 20px; }
+  .reg-row > p:first-of-type { padding-left: 0; box-shadow: none; }
+  .reg-row > p:last-of-type { padding-left: 16px; }
+  .reg-group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 20px; align-items: baseline; }
+  .reg-group > * { grid-column: auto; margin-top: 0; }
+
+  .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .promo { grid-template-columns: minmax(0, 1fr) 280px; column-gap: 32px; align-items: center; }
+  .promo > * { grid-column: auto; }
+  .proj-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+  .proj-grid > * { grid-column: auto; }
+  .index-row { grid-template-columns: 140px minmax(0, 1fr) auto; column-gap: 24px; align-items: baseline; }
+  .index-row > * { grid-column: auto; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .team-grid > * { grid-column: auto; }
+  .tools-legal { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); column-gap: 32px; }
+  .tools-legal > * { grid-column: auto; }
+  .contact-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); column-gap: 32px; }
+  .contact-grid > * { grid-column: auto; }
+  .contact-grid > aside { align-self: start; }
+}
+@media (min-width: 700px) and (max-width: 899.98px) {
+  .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .foot-grid > :first-child { grid-column: 1 / -1; }
+}
+
+/* ---- Téléphone : jusqu'à 699 px ---- */
+@media (max-width: 699.98px) {
+  .rail > .device { width: 70vw; max-width: 300px; }
+  .bezel { padding: 6px; border-radius: 36px; }
+  .scr { border-radius: 30px; }
+
+  .sec-both { padding-top: 48px; padding-bottom: 48px; }
+  .sec-bottom { padding-bottom: 48px; }
+  .sec-night { padding-top: 44px; padding-bottom: 44px; }
+  .flow { margin-top: 44px; }
+  .promo { margin-top: 44px; gap: 20px; padding-top: 28px; }
+  .promo video { max-width: 250px; }
+
+  /* reçu : une valeur trop longue passe entière sous son libellé */
+  .receipt > div { flex-wrap: wrap; row-gap: 2px; }
+  .receipt dt { min-width: auto; flex: 1 1 auto; }
+  .receipt dd { max-width: 100%; flex: 0 1 auto; margin-left: auto; }
+
+  .foot { padding-top: 36px; }
+  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .foot-grid > :first-child, .foot-grid > :last-child { grid-column: 1 / -1; }
+  .foot-grid a, .foot-grid address { font-size: 14px; }
+
+  .consent .consent-in { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
+  .consent .consent-in > div:first-child { font-size: 12.5px; line-height: 1.45; }
+  .consent .consent-btn { min-height: 44px; }
+}
+
+/* très petits écrans : « rsincdigital.online » tient dans le titre des pages légales */
+@media (max-width: 359.98px) {
+  .legal h1 { font-size: 30px; overflow-wrap: anywhere; }
+}
